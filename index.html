@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Payments</title>
+<link href="https://fonts.googleapis.com/css2?family=gg+sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// Minimal QR Code generator (self-contained, no CDN needed)
+// Based on QRCode.js by davidshimjs, MIT License
+var QRCode=function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={ERROR_CORRECT_L:1,ERROR_CORRECT_M:0,ERROR_CORRECT_Q:3,ERROR_CORRECT_H:2},g=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,14],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,18],[4,40,14,2,41,14],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]];a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=h.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=h.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var f=-2;2>=f;f++)for(var g=-2;2>=g;g++)this.modules[d+f][e+g]=-2==f||2==f||-2==g||2==g||0==f&&0==g?!0:!1}},setupTypeNumber:function(a){for(var b=h.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(b>>c&1);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var e=0;18>e;e++){var f=!a&&1==(b>>e&1);this.modules[e%3+this.moduleCount-8-3][Math.floor(e/3)]=f}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=h.getBCHTypeInfo(c),e=0;15>e;e++){var f=!a&&1==(d>>e&1);6>e?this.modules[e][8]=f:8>e?this.modules[e+1][8]=f:this.modules[this.moduleCount-15+e][8]=f}for(var g=0;15>g;g++){var i=!a&&1==(d>>g&1);8>g?this.modules[8][this.moduleCount-g-1]=i:9>g?this.modules[8][15-g-1+1]=i:this.modules[8][15-g-1]=i}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,f=7,g=0,i=this.moduleCount-1;i>0;i-=2)for(6==i&&i--;;){for(var j=0;2>j;j++)if(null==this.modules[d][i-j]){var k=!1;g<a.length&&(k=1==(a[g]>>>f&1)),h.getMask(b,d,i-j)&&(k=!k),this.modules[d][i-j]=k,f--,-1==f&&(g++,f=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=b.getRSBlocks(a,c),f=new l,i=0;i<d.length;i++){var j=d[i];f.put(j.mode,4),f.put(j.getLength(),h.getLengthInBits(j.mode,a)),j.write(f)}for(var k=0,m=0;m<e.length;m++)k+=e[m].dataCount;if(f.getLengthInBits()>8*k)throw new Error("code length overflow. ("+f.getLengthInBits()+">"+8*k+")");for(f.getLengthInBits()+4<=8*k&&f.put(0,4);0!=f.getLengthInBits()%8;)f.putBit(!1);for(;;){if(f.getLengthInBits()>=8*k)break;if(f.put(b.PAD0,8),f.getLengthInBits()>=8*k)break;f.put(b.PAD1,8)}return b.createBytes(f,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,f=new Array(b.length),i=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),f[j]=new Array(k);for(var m=0;m<f[j].length;m++)f[j][m]=255&a.buffer[c++];i[j]=new Array(l);for(var n=0;n<i[j].length;n++)i[j][n]=0}var o=0,p=new Array(d+e);for(var q=0;q<d;q++)for(var r=0;r<b.length;r++)q<f[r].length&&(p[o++]=f[r][q]);for(var s=0;s<e;s++)for(var t=0;t<b.length;t++)s<i[t].length&&(p[o++]=i[t][s]);return p},b.getRSBlocks=function(a,b){var c=h.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],i=c[3*f+1],j=c[3*f+2],k=0;g>k;k++)e.push(new n(i,j));return e};var h={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;h.getBCHDigit(b)-h.getBCHDigit(h.G15)>=0;)b^=h.G15<<h.getBCHDigit(b)-h.getBCHDigit(h.G15);return(a<<10|b)^h.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;h.getBCHDigit(b)-h.getBCHDigit(h.G18)>=0;)b^=h.G18<<h.getBCHDigit(b)-h.getBCHDigit(h.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return h.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new k([1],0),c=0;a>c;c++)b=b.multiply(new k([1,i.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),i=-1;1>=i;i++)if(!(0>d+i||b<=d+i))for(var j=-1;1>=j;j++)0>e+j||b<=e+j||(0!=i||0!=j)&&g==a.isDark(d+i,e+j)&&f++;f>=5&&(c+=3+f-5)}for(var k=0;b-1>k;k++)for(var l=0;b-1>l;l++){var m=0;a.isDark(k,l)&&m++,a.isDark(k+1,l)&&m++,a.isDark(k,l+1)&&m++,a.isDark(k+1,l+1)&&m++,(0==m||4==m)&&(c+=3)}for(var n=0;b>n;n++)for(var o=0;b-6>o;o++)a.isDark(n,o)&&!a.isDark(n,o+1)&&a.isDark(n,o+2)&&a.isDark(n,o+3)&&a.isDark(n,o+4)&&!a.isDark(n,o+5)&&a.isDark(n,o+6)&&(c+=40);for(var p=0;b>p;p++)for(var q=0;b-6>q;q++)a.isDark(q,p)&&!a.isDark(q+1,p)&&a.isDark(q+2,p)&&a.isDark(q+3,p)&&a.isDark(q+4,p)&&!a.isDark(q+5,p)&&a.isDark(q+6,p)&&(c+=40);for(var r=0,s=0;b>s;s++)for(var t=0;b>t;t++)a.isDark(s,t)&&r++;var u=Math.abs(100*r/b/b-50)/5;return c+=10*u},getRsBlockTable:function(a,b){switch(b){case d.L:return g[4*(a-1)+0];case d.M:return g[4*(a-1)+1];case d.Q:return g[4*(a-1)+2];case d.H:return g[4*(a-1)+3];default:return void 0}}},i={glog:function(a){if(1>a)throw new Error("glog("+a+")");return i.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return i.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)};for(var j=0;8>j;j++)i.EXP_TABLE[j]=1<<j;for(var j=8;256>j;j++)i.EXP_TABLE[j]=i.EXP_TABLE[j-4]^i.EXP_TABLE[j-5]^i.EXP_TABLE[j-6]^i.EXP_TABLE[j-8];for(var j=0;255>j;j++)i.LOG_TABLE[i.EXP_TABLE[j]]=j;var k=function(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);var c=0;for(c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]};k.prototype={get:function(a){return this.num[this.num.length-a-1]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=i.gexp(i.glog(this.get(c))+i.glog(a.get(d)));return new k(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=i.glog(this.get(this.getLength()-1))-i.glog(a.get(a.getLength()-1)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var e=0;e<a.getLength();e++)c[c.length-a.getLength()+e]^=i.gexp(i.glog(a.get(e))+b);return new k(c,0).mod(a)}};var l=function(){this.buffer=[],this.length=0};l.prototype={get:function(a){var b=Math.floor(a/8);return 1==(this.buffer[b]>>>7-a%8&1)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(a>>>b-c-1&1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var m=function(a,b){this.totalCount=a,this.dataCount=b},n=m;n.getRSBlocks=b.getRSBlocks;var o=function(){var a=b.createData;return{createQRCode:function(a,c){var d=new b(c,f.ERROR_CORRECT_M);return d.addData(a),d.make(),d}}};
+window.QRMaker=o();
+window.makeQR=function(text,canvas,size){
+  try{
+    var qr=new b(0,f.ERROR_CORRECT_M);
+    // auto type number
+    for(var t=1;t<=40;t++){
+      try{var q2=new b(t,f.ERROR_CORRECT_M);q2.addData(text);q2.make();qr=q2;break;}catch(e){}
+    }
+    var ctx=canvas.getContext('2d');
+    var count=qr.getModuleCount();
+    var tileW=size/count;
+    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,size,size);
+    ctx.fillStyle='#000000';
+    for(var row=0;row<count;row++)for(var col=0;col<count;col++)
+      if(qr.isDark(row,col))ctx.fillRect(Math.round(col*tileW),Math.round(row*tileW),Math.ceil(tileW),Math.ceil(tileW));
+  }catch(e){console.error('QR error',e);}
+};
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dc-bg: #313338;
+    --dc-sidebar: #2b2d31;
+    --dc-sidebar-dark: #1e1f22;
+    --dc-channel-hover: #3a3c42;
+    --dc-channel-active: #404249;
+    --dc-text: #dcddde;
+    --dc-text-muted: #949ba4;
+    --dc-text-header: #f2f3f5;
+    --dc-border: #3f4147;
+    --dc-mention: #5865f2;
+    --dc-green: #23a55a;
+    --dc-server-icon: #36393f;
+    --btc: #F7931A;
+    --eth: #627EEA;
+    --sol: #9945FF;
+    --sol-green: #14F195;
+  }
+
+  body {
+    font-family: 'gg sans', 'Noto Sans', Whitney, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: var(--dc-bg);
+    color: var(--dc-text);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* SERVER ICONS */
+  .server-rail {
+    width: 72px;
+    background: var(--dc-sidebar-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 8px;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+  .server-icon {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--dc-sidebar);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dc-text);
+    transition: border-radius 0.15s, background 0.15s;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .server-icon:hover { border-radius: 30%; background: var(--dc-mention); color: #fff; }
+  .server-icon.active { border-radius: 30%; background: var(--dc-mention); color: #fff; }
+  .server-icon.active::before {
+    content: '';
+    position: absolute;
+    left: -16px; top: 50%;
+    transform: translateY(-50%);
+    width: 8px; height: 40px;
+    background: #fff;
+    border-radius: 0 4px 4px 0;
+  }
+  .server-sep { width: 32px; height: 2px; background: var(--dc-border); border-radius: 1px; flex-shrink: 0; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 240px;
+    background: var(--dc-sidebar);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .server-header {
+    height: 48px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--dc-border);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--dc-text-header);
+  }
+  .server-header:hover { background: var(--dc-channel-hover); }
+  .server-header svg { color: var(--dc-text-muted); }
+  .channels-list { flex: 1; overflow-y: auto; padding: 8px 0; }
+  .channels-list::-webkit-scrollbar { width: 4px; }
+  .channels-list::-webkit-scrollbar-thumb { background: var(--dc-border); border-radius: 2px; }
+  .category {
+    padding: 16px 8px 4px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--dc-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .category:hover { color: var(--dc-text); }
+  .category svg { width: 10px; height: 10px; }
+  .channel {
+    padding: 0 8px;
+    margin: 1px 0;
+  }
+  .channel-inner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--dc-text-muted);
+    transition: background 0.1s, color 0.1s;
+  }
+  .channel-inner:hover { background: var(--dc-channel-hover); color: var(--dc-text); }
+  .channel-inner.active { background: var(--dc-channel-active); color: var(--dc-text-header); }
+  .channel-inner svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .ch-hash { color: var(--dc-text-muted); font-size: 18px; font-weight: 400; line-height: 1; }
+  .channel-inner.active .ch-hash { color: var(--dc-text-header); }
+  .ch-name { font-size: 15px; }
+  .user-panel {
+    height: 52px;
+    background: #232428;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 8px;
+  }
+  .user-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--dc-mention);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .user-avatar::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--dc-green);
+    border: 2px solid #232428;
+  }
+  .user-info { flex: 1; min-width: 0; }
+  .user-name { font-size: 13px; font-weight: 600; color: var(--dc-text-header); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-tag { font-size: 11px; color: var(--dc-text-muted); }
+
+  /* MAIN CONTENT */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .channel-header {
+    height: 48px;
+    border-bottom: 1px solid var(--dc-border);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .channel-header .ch-hash { font-size: 22px; color: var(--dc-text-muted); }
+  .channel-header-name { font-size: 15px; font-weight: 700; color: var(--dc-text-header); }
+  .channel-header-sep { width: 1px; height: 20px; background: var(--dc-border); margin: 0 8px; }
+  .channel-header-desc { font-size: 13px; color: var(--dc-text-muted); }
+
+  .content { flex: 1; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 0; }
+  .content::-webkit-scrollbar { width: 8px; }
+  .content::-webkit-scrollbar-thumb { background: var(--dc-sidebar-dark); border-radius: 4px; }
+
+  /* SYSTEM MESSAGE */
+  .sys-msg {
+    padding: 4px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .sys-line { flex: 1; height: 1px; background: var(--dc-border); }
+  .sys-text { font-size: 12px; color: var(--dc-text-muted); white-space: nowrap; }
+
+  /* PINNED INTRO */
+  .intro-msg {
+    padding: 8px 16px 16px;
+    display: flex;
+    gap: 16px;
+  }
+  .msg-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, #F7931A, #9945FF);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    margin-top: 2px;
+  }
+  .msg-body { flex: 1; }
+  .msg-header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .msg-author { font-size: 15px; font-weight: 600; color: #fff; }
+  .msg-author.bot { color: #5865f2; }
+  .bot-badge {
+    background: var(--dc-mention);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .msg-time { font-size: 11px; color: var(--dc-text-muted); }
+  .msg-text { font-size: 14px; color: var(--dc-text); line-height: 1.5; }
+  .msg-text strong { color: var(--dc-text-header); }
+
+  /* PAYMENT EMBED */
+  .embed {
+    margin: 8px 16px 4px 72px;
+    background: #2b2d31;
+    border-radius: 4px;
+    border-left: 4px solid var(--btc);
+    max-width: 520px;
+    overflow: hidden;
+  }
+  .embed-inner { padding: 12px 16px 16px; }
+  .embed-title { font-size: 14px; font-weight: 700; color: var(--dc-text-header); margin-bottom: 4px; }
+  .embed-desc { font-size: 13px; color: var(--dc-text-muted); margin-bottom: 12px; line-height: 1.5; }
+
+  /* CHAIN TABS */
+  .chain-tabs { display: flex; gap: 4px; margin-bottom: 12px; }
+  .ctab {
+    padding: 5px 12px;
+    border-radius: 3px;
+    border: none;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.1s;
+    background: #1e1f22;
+    color: var(--dc-text-muted);
+  }
+  .ctab:hover { background: #3a3c42; color: var(--dc-text); }
+  .ctab.active-btc { background: #F7931A20; color: #F7931A; outline: 1px solid #F7931A55; }
+  .ctab.active-eth { background: #627EEA20; color: #627EEA; outline: 1px solid #627EEA55; }
+  .ctab.active-sol { background: #9945FF20; color: #9945FF; outline: 1px solid #9945FF55; }
+  .ctab-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* AMOUNT BUTTONS */
+  .amount-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .amt-btn {
+    background: #1e1f22;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    padding: 8px 6px;
+    cursor: pointer;
+    color: var(--dc-text);
+    font-family: inherit;
+    text-align: left;
+    transition: all 0.1s;
+  }
+  .amt-btn:hover { background: #3a3c42; }
+  .amt-btn.sel-btc { border-color: var(--btc); background: #F7931A12; }
+  .amt-btn.sel-eth { border-color: var(--eth); background: #627EEA12; }
+  .amt-btn.sel-sol { border-color: var(--sol); background: #9945FF12; }
+  .amt-eur { font-size: 15px; font-weight: 700; color: var(--dc-text-header); }
+  .amt-crypto { font-size: 10px; color: var(--dc-text-muted); font-family: 'Courier New', monospace; margin-top: 2px; word-break: break-all; }
+  .amt-tag { font-size: 10px; color: #4e5058; margin-top: 3px; }
+
+  /* CUSTOM INPUT */
+  .custom-row { display: flex; gap: 6px; margin-bottom: 12px; }
+  .custom-row input {
+    flex: 1;
+    background: #1e1f22;
+    border: 1px solid var(--dc-border);
+    border-radius: 3px;
+    color: var(--dc-text);
+    font-size: 14px;
+    font-family: inherit;
+    padding: 6px 10px;
+    height: 34px;
+  }
+  .custom-row input:focus { outline: none; border-color: var(--dc-mention); }
+  .custom-row input::placeholder { color: #4e5058; }
+  .custom-row button {
+    background: var(--dc-mention);
+    border: none;
+    border-radius: 3px;
+    color: #fff;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 500;
+    padding: 0 14px;
+    height: 34px;
+    cursor: pointer;
+    transition: filter 0.1s;
+  }
+  .custom-row button:hover { filter: brightness(1.1); }
+
+  /* RESULT PANEL */
+  .result-panel { display: none; }
+  .result-panel.visible { display: block; }
+  .result-sep { height: 1px; background: var(--dc-border); margin: 12px 0; }
+  .result-label { font-size: 11px; font-weight: 700; color: var(--dc-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+  .result-inner { display: flex; gap: 12px; }
+  .qr-box {
+    width: 120px; height: 120px;
+    background: #fff;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    padding: 6px;
+  }
+  .qr-box canvas { display: block; }
+  .addr-side { flex: 1; min-width: 0; }
+  .addr-amount { font-size: 16px; font-weight: 700; color: var(--dc-text-header); margin-bottom: 6px; }
+  .addr-box {
+    background: #1e1f22;
+    border-radius: 3px;
+    padding: 8px 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--dc-text);
+    word-break: break-all;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    border: 1px solid var(--dc-border);
+  }
+  .copy-btn-dc {
+    width: 100%;
+    height: 32px;
+    border-radius: 3px;
+    border: none;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: filter 0.1s;
+  }
+  .copy-btn-dc:hover { filter: brightness(1.1); }
+  .copy-btc { background: #F7931A22; color: #F7931A; border: 1px solid #F7931A44; }
+  .copy-eth { background: #627EEA22; color: #627EEA; border: 1px solid #627EEA44; }
+  .copy-sol { background: #9945FF22; color: #9945FF; border: 1px solid #9945FF44; }
+  .copy-btn-dc.copied { background: #23a55a22; color: #23a55a; border-color: #23a55a44; }
+
+  /* EMBED FOOTER */
+  .embed-footer { font-size: 11px; color: var(--dc-text-muted); margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--dc-border); display: flex; align-items: center; gap: 6px; }
+  .footer-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dc-green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+  /* REACTION */
+  .reactions { margin: 4px 16px 0 72px; display: flex; gap: 4px; }
+  .reaction {
+    background: #2b2d31;
+    border: 1px solid var(--dc-border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 4px;
+    color: var(--dc-text-muted);
+    transition: all 0.1s;
+  }
+  .reaction:hover { background: var(--dc-channel-hover); border-color: var(--dc-mention); color: var(--dc-mention); }
+
+  /* INPUT BOX */
+  .input-area {
+    padding: 0 16px 16px;
+    flex-shrink: 0;
+  }
+  .input-box {
+    background: #383a40;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 44px;
+    gap: 12px;
+  }
+  .input-placeholder { font-size: 15px; color: #4e5058; flex: 1; }
+  .input-icons { display: flex; gap: 12px; }
+  .input-icons svg { width: 22px; height: 22px; color: var(--dc-text-muted); cursor: pointer; }
+  .input-icons svg:hover { color: var(--dc-text); }
+
+  /* MEMBERS SIDEBAR */
+  .members-sidebar {
+    width: 240px;
+    background: var(--dc-sidebar);
+    padding: 16px 8px;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+  .members-sidebar::-webkit-scrollbar { width: 4px; }
+  .members-cat { font-size: 11px; font-weight: 700; color: var(--dc-text-muted); text-transform: uppercase; letter-spacing: 0.05em; padding: 0 8px; margin-bottom: 6px; }
+  .member-row { display: flex; align-items: center; gap: 10px; padding: 4px 8px; border-radius: 4px; cursor: pointer; margin-bottom: 2px; }
+  .member-row:hover { background: var(--dc-channel-hover); }
+  .member-av { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; position: relative; }
+  .member-av::after { content:''; position:absolute; bottom:-1px;right:-1px; width:10px;height:10px; border-radius:50%; border:2px solid var(--dc-sidebar); }
+  .av-online::after { background: var(--dc-green); }
+  .av-idle::after { background: #f0b232; }
+  .av-offline::after { background: #80848e; }
+  .member-info .name { font-size: 14px; color: var(--dc-text); }
+  .member-info .status { font-size: 12px; color: var(--dc-text-muted); }
+</style>
+</head>
+<body>
+
+<!-- SERVER RAIL -->
+<div class="server-rail">
+  <div class="server-icon active" title="Dein Server">💎</div>
+  <div class="server-sep"></div>
+  <div class="server-icon" title="Server 2" style="font-size:13px;font-weight:700;">CS</div>
+  <div class="server-icon" title="Server 3" style="background:#5865f2;color:#fff;">
+    <svg width="20" height="20" viewBox="0 0 71 55" fill="currentColor"><path d="M60.1 4.9A58.5 58.5 0 0 0 45.5.7a.2.2 0 0 0-.2.1 40.7 40.7 0 0 0-1.8 3.7 54 54 0 0 0-16.2 0A37.7 37.7 0 0 0 25.5.8a.2.2 0 0 0-.2-.1 58.4 58.4 0 0 0-14.6 4.2.2.2 0 0 0-.1.1C1.6 19.7-1 34 .3 48.2a.2.2 0 0 0 .1.1 58.8 58.8 0 0 0 17.7 8.9.2.2 0 0 0 .2-.1 42 42 0 0 0 3.6-5.9.2.2 0 0 0-.1-.3 38.7 38.7 0 0 1-5.5-2.6.2.2 0 0 1 0-.4l1.1-.9a.2.2 0 0 1 .2 0c11.5 5.3 24 5.3 35.4 0a.2.2 0 0 1 .2 0l1.1.9a.2.2 0 0 1 0 .4 36.1 36.1 0 0 1-5.5 2.6.2.2 0 0 0-.1.3 47.1 47.1 0 0 0 3.6 5.9.2.2 0 0 0 .2.1 58.6 58.6 0 0 0 17.8-8.9.2.2 0 0 0 .1-.1c1.5-15.8-2.5-29.9-10.6-42.3a.2.2 0 0 0-.1-.1ZM23.7 39.8c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1Z"/></svg>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="server-header">
+    💎 CryptoHub
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="channels-list">
+    <div class="category">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+      Welcome
+    </div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash">#</span><span class="ch-name">announce</span></div></div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash">#</span><span class="ch-name">welcome</span></div></div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash">#</span><span class="ch-name">verify</span></div></div>
+
+    <div class="category">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+      generel
+    </div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash">#</span><span class="ch-name">chat</span></div></div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash">#</span><span class="ch-name">memes</span></div></div>
+
+    <div class="category">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+      Casino
+    </div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash">#</span><span class="ch-name">casino-chat</span></div></div>
+
+    <div class="category">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+      Sport-Bets
+    </div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash">#</span><span class="ch-name">bets</span></div></div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash">#</span><span class="ch-name">picks</span></div></div>
+
+    <div class="category">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+      Trading
+    </div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash">#</span><span class="ch-name">crypto</span></div></div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash">#</span><span class="ch-name">forex</span></div></div>
+
+    <!-- PAYMENTS CATEGORY -->
+    <div class="category" style="color:#F7931A;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+      Payments
+    </div>
+    <div class="channel">
+      <div class="channel-inner active">
+        <span class="ch-hash" style="color:#F7931A;">#</span>
+        <span class="ch-name" style="color:#dcddde;">deposit</span>
+      </div>
+    </div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash">#</span><span class="ch-name">history</span></div></div>
+
+    <div class="category">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+      Sprachkanäle
+    </div>
+    <div class="channel">
+      <div class="channel-inner">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M11 5a7 7 0 0 0 0 14h2v2h-2a9 9 0 1 1 0-18h2v2h-2Z"/><path d="M13 3h2a9 9 0 0 1 0 18h-2v-2h2a7 7 0 0 0 0-14h-2V3Z"/></svg>
+        <span class="ch-name">Live-Gambling</span>
+      </div>
+    </div>
+    <div class="channel">
+      <div class="channel-inner">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M11 5a7 7 0 0 0 0 14h2v2h-2a9 9 0 1 1 0-18h2v2h-2Z"/><path d="M13 3h2a9 9 0 0 1 0 18h-2v-2h2a7 7 0 0 0 0-14h-2V3Z"/></svg>
+        <span class="ch-name">Nerds</span>
+      </div>
+    </div>
+
+    <div class="category" style="color:#ed4245;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+      ADMIN
+    </div>
+    <div class="channel"><div class="channel-inner"><span class="ch-hash" style="color:#ed4245;">#</span><span class="ch-name">gamblerslogs</span></div></div>
+  </div>
+
+  <div class="user-panel">
+    <div class="user-avatar">U</div>
+    <div class="user-info">
+      <div class="user-name">You</div>
+      <div class="user-tag">Online</div>
+    </div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#949ba4" stroke-width="2" style="cursor:pointer"><circle cx="12" cy="12" r="3"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2M4.9 4.9a10 10 0 0 0 0 14.2"/></svg>
+  </div>
+</div>
+
+<!-- MAIN CHANNEL -->
+<div class="main">
+  <div class="channel-header">
+    <span class="ch-hash" style="color:#F7931A;">#</span>
+    <span class="channel-header-name">deposit</span>
+    <div class="channel-header-sep"></div>
+    <span class="channel-header-desc">💰 Zahle mit BTC, ETH oder SOL ein</span>
+  </div>
+
+  <div class="content">
+    <div class="sys-msg">
+      <div class="sys-line"></div>
+      <div class="sys-text">Heute</div>
+      <div class="sys-line"></div>
+    </div>
+
+    <!-- BOT MESSAGE -->
+    <div class="intro-msg">
+      <div class="msg-avatar">💎</div>
+      <div class="msg-body">
+        <div class="msg-header">
+          <span class="msg-author bot">PaymentBot</span>
+          <span class="bot-badge">BOT</span>
+          <span class="msg-time">Heute um 12:00</span>
+        </div>
+        <div class="msg-text">
+          Willkommen im <strong>#deposit</strong> Kanal! 👋<br>
+          Wähle deine Blockchain und den Betrag. Scanne dann den QR-Code mit deiner Wallet oder kopiere die Adresse.
+          Bitte sende <strong>exakt</strong> den angezeigten Betrag.
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT EMBED -->
+    <div class="embed" id="main-embed">
+      <div class="embed-inner">
+        <div class="embed-title">💳 Crypto Deposit</div>
+        <div class="embed-desc">Wähle Blockchain → Betrag → QR scannen oder Adresse kopieren</div>
+
+        <div class="chain-tabs">
+          <button class="ctab active-btc" id="tab-btc" onclick="switchChain('btc')">
+            <div class="ctab-dot" style="background:#F7931A;"></div> BTC
+          </button>
+          <button class="ctab" id="tab-eth" onclick="switchChain('eth')">
+            <div class="ctab-dot" style="background:#627EEA;"></div> ETH
+          </button>
+          <button class="ctab" id="tab-sol" onclick="switchChain('sol')">
+            <div class="ctab-dot" style="background:#9945FF;"></div> SOL
+          </button>
+        </div>
+
+        <div class="amount-grid" id="amount-grid"></div>
+
+        <div class="custom-row">
+          <input type="number" id="custom-input" placeholder="Eigener Betrag in €" min="1" />
+          <button onclick="selectCustom()">Anzeigen</button>
+        </div>
+
+        <div class="result-panel" id="result-panel">
+          <div class="result-sep"></div>
+          <div class="result-label" id="result-label">Zahlung</div>
+          <div class="result-inner">
+            <div class="qr-box"><canvas id="qr-canvas" width="108" height="108"></canvas></div>
+            <div class="addr-side">
+              <div class="addr-amount" id="addr-amount"></div>
+              <div class="addr-box" id="addr-box"></div>
+              <button class="copy-btn-dc" id="copy-btn" onclick="copyAddr()">📋 Adresse kopieren</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-footer">
+          <div class="footer-dot"></div>
+          Kurse sind Richtwerte · Sende immer exakt den angezeigten Betrag
+        </div>
+      </div>
+    </div>
+
+    <div class="reactions">
+      <div class="reaction">💰 <span>12</span></div>
+      <div class="reaction">✅ <span>8</span></div>
+      <div class="reaction">🔥 <span>5</span></div>
+    </div>
+
+    <div style="height:40px;"></div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-box">
+      <span class="input-placeholder">Nachricht an #deposit</span>
+      <div class="input-icons">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm4-9h-3V8a1 1 0 0 0-2 0v3H8a1 1 0 0 0 0 2h3v3a1 1 0 0 0 2 0v-3h3a1 1 0 0 0 0-2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zM8.5 14.5s.9 2 3.5 2 3.5-2 3.5-2M9 9.5a.5.5 0 0 1 1 0v1a.5.5 0 0 1-1 0v-1zm5 0a.5.5 0 0 1 1 0v1a.5.5 0 0 1-1 0v-1z"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBERS -->
+<div class="members-sidebar">
+  <div class="members-cat">Online — 4</div>
+  <div class="member-row">
+    <div class="member-av av-online" style="background:#5865f2;">PB</div>
+    <div class="member-info"><div class="name">PaymentBot</div><div class="status">Bot</div></div>
+  </div>
+  <div class="member-row">
+    <div class="member-av av-online" style="background:#F7931A;">A</div>
+    <div class="member-info"><div class="name">Admin</div><div class="status">💻 am Coden</div></div>
+  </div>
+  <div class="member-row">
+    <div class="member-av av-idle" style="background:#9945FF;">C</div>
+    <div class="member-info"><div class="name">CryptoKing</div><div class="status">Abwesend</div></div>
+  </div>
+  <div class="member-row">
+    <div class="member-av av-online" style="background:#23a55a;">T</div>
+    <div class="member-info"><div class="name">Trader99</div><div class="status">🎰 am Gambeln</div></div>
+  </div>
+  <div style="height:16px;"></div>
+  <div class="members-cat">Offline — 3</div>
+  <div class="member-row" style="opacity:0.5;">
+    <div class="member-av av-offline" style="background:#4e5058;">G</div>
+    <div class="member-info"><div class="name">Gambler42</div></div>
+  </div>
+  <div class="member-row" style="opacity:0.5;">
+    <div class="member-av av-offline" style="background:#4e5058;">S</div>
+    <div class="member-info"><div class="name">SolanaFan</div></div>
+  </div>
+  <div class="member-row" style="opacity:0.5;">
+    <div class="member-av av-offline" style="background:#4e5058;">B</div>
+    <div class="member-info"><div class="name">BitcoinMax</div></div>
+  </div>
+</div>
+
+<script>
+const CHAINS = {
+  btc: { ticker:'BTC', price:85000, wallet:'bc1qnv5k42trfvphg7tkd5pn66nyp98xlxj6esh802', color:'#F7931A', cls:'btc' },
+  eth: { ticker:'ETH', price:2650,  wallet:'0x6b2183Af8064A1abA20964C1e054ADf6e545Cb33', color:'#627EEA', cls:'eth' },
+  sol: { ticker:'SOL', price:142.5, wallet:'DfU3vYXKPQwnmJyq67niKs7nRw6AJkGs9YHv9n6BkHVa', color:'#9945FF', cls:'sol' }
+};
+const AMOUNTS = [5,10,20,50];
+const LABELS = ['Klein','Beliebt','Top','Premium'];
+let current = 'btc';
+
+function switchChain(chain) {
+  current = chain;
+  ['btc','eth','sol'].forEach(c => {
+    const t = document.getElementById('tab-'+c);
+    t.className = 'ctab' + (c===chain?' active-'+c:'');
+  });
+  const embed = document.getElementById('main-embed');
+  embed.style.borderLeftColor = CHAINS[chain].color;
+  renderAmounts();
+  document.getElementById('result-panel').classList.remove('visible');
+}
+
+function renderAmounts() {
+  const c = CHAINS[current];
+  document.getElementById('amount-grid').innerHTML = AMOUNTS.map((a,i)=>{
+    const cr = a/c.price;
+    const crStr = cr<0.001?cr.toFixed(8):cr.toFixed(5);
+    return `<button class="amt-btn" onclick="selectAmt(${a})" data-eur="${a}">
+      <div class="amt-eur">€${a}</div>
+      <div class="amt-crypto">${crStr} ${c.ticker}</div>
+      <div class="amt-tag">${LABELS[i]}</div>
+    </button>`;
+  }).join('');
+}
+
+function selectAmt(eur) {
+  document.querySelectorAll('.amt-btn').forEach(b=>b.classList.remove('sel-btc','sel-eth','sel-sol'));
+  const btn = document.querySelector(`[data-eur="${eur}"]`);
+  if(btn) btn.classList.add('sel-'+current);
+  showResult(eur);
+}
+
+function selectCustom() {
+  const val = parseFloat(document.getElementById('custom-input').value);
+  if(!val||val<=0) return;
+  document.querySelectorAll('.amt-btn').forEach(b=>b.classList.remove('sel-btc','sel-eth','sel-sol'));
+  showResult(val);
+}
+
+function showResult(eur) {
+  const c = CHAINS[current];
+  const cr = eur/c.price;
+  const crStr = cr<0.001?cr.toFixed(8):cr.toFixed(5);
+
+  document.getElementById('result-label').textContent = c.ticker + ' Adresse';
+  document.getElementById('addr-amount').textContent = `€${eur}  =  ${crStr} ${c.ticker}`;
+  document.getElementById('addr-amount').style.color = c.color;
+  document.getElementById('addr-box').textContent = c.wallet;
+
+  const cb = document.getElementById('copy-btn');
+  cb.className = 'copy-btn-dc copy-'+current;
+  cb.textContent = '📋 Adresse kopieren';
+
+  // QR code
+  const canvas = document.getElementById('qr-canvas');
+  canvas.width = 108; canvas.height = 108;
+  makeQR(c.wallet, canvas, 108);
+
+  document.getElementById('result-panel').classList.add('visible');
+  document.getElementById('result-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function copyAddr() {
+  const c = CHAINS[current];
+  navigator.clipboard.writeText(c.wallet).then(()=>{
+    const cb = document.getElementById('copy-btn');
+    cb.textContent = '✅ Kopiert!';
+    cb.classList.add('copied');
+    setTimeout(()=>{ cb.textContent='📋 Adresse kopieren'; cb.classList.remove('copied'); }, 2000);
+  });
+}
+
+renderAmounts();
+</script>
+</body>
+</html>
